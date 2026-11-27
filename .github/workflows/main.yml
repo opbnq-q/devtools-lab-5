@@ -3,11 +3,15 @@ name: Testing
 on: [push]
 
 jobs:
-  test: 
-    runs-on: [ubuntu-latest, windows-latest]
-    steps: 
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: 
+        with:
           python-version: "3.12"
       - run: python -m unittest discover -v
+
